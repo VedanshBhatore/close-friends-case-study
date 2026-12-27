@@ -46,8 +46,8 @@ ac:["Account (16 to 22)",[["Went private",14,4,14,22],["Stayed public",14,14,14,
 const N={all:"Down from 10% to 9%. Tracking is fine and it isn't exam season. Split it and find out who stopped.",
 co:"Every country fell about the same. It isn't a country thing.",de:"Both fell. So it's probably not a bug in one app.",
 ag:"Only 16 to 22 year olds fell. So what changed for them?",
-ac:"It's all people who switched to private. They don't need a smaller list any more."};
-const N2={tr:"Flat. They still share, just with approved followers. The first number couldn't see that.",gd:"Flat. Nobody stopped sharing. They only changed where."};
+ac:"It's only people who made their account private. They don't need a Close Friends list now."};
+const N2={tr:"No change. They still share with followers they approved. My first metric didn't count that.",gd:"No change. They're still sharing, just in a different place."};
 const q=new URLSearchParams(location.search);let m=M[q.get("m")]?q.get("m"):"cf",s=S[q.get("s")]?q.get("s"):"all";const seen=new Set(q.get("done")?["ag","ac","tr","gd"]:[]);
 const $=i=>document.getElementById(i);
 function seg(el,o,cur,f){el.innerHTML="";for(const k in o){const b=document.createElement("button");b.type="button";b.textContent=o[k][0];b.setAttribute("aria-pressed",k===cur);b.onclick=()=>{f(k);draw();const x=el.querySelector('[aria-pressed=true]');x&&x.focus()};el.append(b)}}

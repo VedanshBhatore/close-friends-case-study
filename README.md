@@ -1,9 +1,7 @@
-# Measuring success for Instagram Close Friends
+# Close Friends case study
 
-A metrics PM case study by Vedansh Bhatore. The 10% drop and its numbers are a practice scenario; product facts are real and linked.
+How I'd measure Instagram Close Friends, written as a mock interview. By Vedansh Bhatore. The drop and its numbers are made up for practice.
 
-- `index.html`: the case study
-- `prototype/`: clickable dashboard where you find the drop
-- `Close-Friends-PM-case-study.pptx`: the slides
+Live: https://close-friends-case-study.vercel.app/
 
-Static site, no build step. Not affiliated with Instagram or Meta.
+Plain HTML, no build step. Dashboard is in `prototype/`. Not connected to Instagram or Meta.
