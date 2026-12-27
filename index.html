@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring success for Instagram Close Friends: a PM case study by Vedansh Bhatore</title>
+<meta name="description" content="A metrics case study: a North Star, a guard, and a 10% drop that turned out to be harmless.">
+<style>
+:root{--ink:#24172E;--ink2:#5B4C66;--line:#DDD5E3;--soft:#F6F3F9;--tint:#E2F4E9;--acc:#1B7547}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:18px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+a{color:#14603A}
+a:focus-visible{outline:3px solid #F0A93B;outline-offset:2px}
+.w{max-width:960px;margin:0 auto;padding:0 24px}
+header{background:var(--ink);color:#fff;padding:72px 0 64px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;margin:0 0 18px;max-width:22ch}
+header p{font-size:21px;color:#DCD1E5;max-width:58ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:#9BE3B8;color:var(--ink)}
+.b.alt{background:transparent;color:#fff;border:1.5px solid #85739A}
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.2;margin:0 0 16px}
+h3{font-size:20px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 16px}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin:22px 0}
+.c{background:var(--soft);border-radius:14px;padding:22px}.c.t{background:var(--tint)}.c p{margin:0}
+.t1{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:17px}
+th,td{text-align:left;padding:12px 14px;border:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff}
+.hi td{color:#14603A;font-weight:700}
+.bar{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;margin:10px 0}
+.bar div{background:var(--acc);color:#fff;font-weight:700;border-radius:5px;padding:7px 12px}
+.num{font-size:42px;font-weight:700;color:var(--acc);line-height:1.1;margin-bottom:10px}
+.s{font-size:16px;color:var(--ink2)}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border:1px solid #B9AEC3;border-radius:8px}
+figcaption{font-weight:700;margin-top:8px}
+footer{padding:30px 0 50px;color:var(--ink2);font-size:16px}
+.frac{background:var(--ink);color:#fff;border-radius:14px;padding:26px 28px;margin:22px 0;max-width:680px}.frac b{display:block;font-size:23px;line-height:1.3}.frac b:first-child{color:#9BE3B8;border-bottom:2px solid #fff;padding-bottom:12px;margin-bottom:12px}.frac p{margin:14px 0 0;font-size:17px;color:#DCD1E5}
+.st{display:grid;grid-template-columns:130px minmax(0,1fr) 74px;gap:12px;align-items:center;margin:12px 0}.st>div{display:flex;border-radius:5px;overflow:hidden;font-weight:700}.st>div span{padding:8px 10px;white-space:nowrap}.pu{background:#CFC6D7}.cf{background:#9BE3B8}.st b{text-align:right}
+.k{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px;color:var(--ink2)}.k i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px}
+@media(max-width:560px){.st{grid-template-columns:1fr auto}.st>div{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>How would you measure success for Instagram Close Friends?</h1>
+<p>A metrics case study by Vedansh Bhatore. I'd count quiet people who start sharing again. Then I test that number with a 10% drop, and end up changing it.</p>
+<div class="btns"><a class="b" href="./prototype/">Find the drop yourself</a><a class="b alt" href="./Close-Friends-PM-case-study.pptx" download>Download the slides</a></div></div></header>
+<main>
+<section><div class="w"><h2>What's real and what's practice</h2>
+<p>The 10% drop, the percentages and the example chart are <strong>made up for practice</strong>. What the product does, why it was built and how it has changed are real, with links.</p></div></section>
+<section><div class="w"><h2>The goal is more sharing, not more lists</h2>
+<p>Close Friends lets you share a story with a private list of people. It <a href="https://www.cbsnews.com/chicago/news/instagram-to-allow-sharing-with-fewer">launched in November 2018</a>, on the idea that a big audience makes people hold back personal things. Think of someone whose followers include family, college seniors and strangers.</p>
+<p>Instagram's head, Adam Mosseri, <a href="https://www.yahoo.com/news/instagram-head-adam-mosseri-paradigm-100002931.html">says public posting is falling</a>. People share more in stories than in the feed, and most of all in direct messages. So the test for Close Friends is whether people who had gone quiet start sharing again.</p></div></section>
+<section><div class="w"><h2>One metric for each step, and one North Star</h2>
+<div class="t1"><table><thead><tr><th>Step</th><th>Metric</th><th>What's wrong with it</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Make a list</td><td>Active users with someone on their list</td><td>You can make a list once and never use it</td><td>Early signal</td></tr>
+<tr class="hi"><td>Post to it</td><td>Quiet users who post a Close Friends story</td><td>Misses people who share privately in other ways</td><td>North Star</td></tr>
+<tr><td>Friends react</td><td>Replies per 100 viewers, against a normal story</td><td>Can rise while fewer people post</td><td>Quality check</td></tr></tbody></table></div>
+<div class="frac"><b>Quiet users who posted to Close Friends this month</b><b>All quiet users</b><p>Quiet user: opened Instagram this month, but posted no story in the 28 days before it.</p></div>
+<p>I use a share because a total grows whenever Instagram grows. Beside it, I'd watch how many of these people post again the next month, because sharing once isn't a habit.</p></div></section>
+<section><div class="w"><h2>The guard: did sharing grow, or just move?</h2>
+<p>If people move their public stories to Close Friends, the North Star looks great and nothing was gained. So my guard is <strong>total stories per user</strong>. Here's an example, in stories per 10 users a week:</p>
+<div class="st"><span>Before</span><div><span class="pu" style="width:61.5%">8</span><span class="cf" style="width:15.4%">2</span></div><b>10</b></div>
+<div class="st"><span>Just moved</span><div><span class="pu" style="width:38.5%">5</span><span class="cf" style="width:38.5%">5</span></div><b>10</b></div>
+<div class="st"><span>Really grew</span><div><span class="pu" style="width:61.5%">8</span><span class="cf" style="width:38.5%">5</span></div><b>13</b></div>
+<div class="k"><span><i class="pu"></i>Public stories</span><span><i class="cf"></i>Close Friends stories</span></div></div></section>
+<section><div class="w"><h2>Then the North Star drops 10%</h2>
+<p>In the scenario it falls from 10% to 9%. Tracking is fine, it isn't seasonal, and every country and device fell by about the same amount. Then two splits explain it.</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<figure><img src="img/age.jpg" width="1770" height="902" alt="Dashboard split by age. 16 to 22 year olds fell from 14% to 11.5%, older groups did not change"><figcaption>Only 16 to 22 year olds fell</figcaption></figure>
+<figure><img src="img/account.jpg" width="1770" height="902" alt="Dashboard split by account. People who went private fell from 14% to 4%, people who stayed public did not change"><figcaption>All of it is people who went private</figcaption></figure></div>
+<p>That makes sense. If only people you approved can see you, you don't need a smaller list.</p>
+<p><strong>To prove it isn't a coincidence,</strong> I'd line up each person's posts with the day they went private, and compare them with similar people who stayed public. Then I'd check whether people who switched back started using Close Friends again.</p></div></section>
+<section><div class="w"><h2>It wasn't bad news. My metric was wrong</h2>
+<div class="g"><div class="c t"><h3>14% before, 14% after</h3><p>The same share of these people still post. They post to approved followers now, and total stories stayed flat.</p></div><div class="c"><h3>So I wouldn't push them back</h3><p>They already feel safe sharing, which was the goal. The North Star just couldn't see it.</p></div></div>
+<p>This could really happen. In February 2025, <a href="https://about.fb.com/news/2025/02/introducing-teen-accounts-in-india-on-instagram/">Teen Accounts reached India</a>, private by default for under-18s. In May 2026, Instagram launched <a href="https://about.fb.com/news/2026/05/instants-share-in-the-moment/">Instants</a>, which sends photos to Close Friends or people who follow you back. A metric that only counts Close Friends stories misses both.</p>
+<div class="frac"><b>Quiet users who shared with any small, trusted audience this month</b><b>All quiet users</b><p>That counts Close Friends stories, stories on a private account with a small following, and Instants. I'd start "small" at 150 followers, which is my guess, and adjust it to where posting starts to drop.</p></div></div></section>
+<section><div class="w"><h2>What I'd do with each result</h2>
+<div class="t1"><table><thead><tr><th>North Star</th><th>Guard</th><th>What it means</th><th>What I'd do</th></tr></thead><tbody>
+<tr><td>Up</td><td>Up</td><td>More people share</td><td>Keep going, and make lists easier to build</td></tr>
+<tr><td>Up</td><td>Flat, public down</td><td>Stories just moved</td><td>Don't call it a win. Find out why public feels unsafe</td></tr>
+<tr class="hi"><td>Down</td><td>Flat</td><td>People share another way</td><td>Check the metric before the product</td></tr>
+<tr><td>Down</td><td>Down</td><td>People stopped sharing</td><td>Treat it as urgent. Find who, then why</td></tr></tbody></table></div>
+<p><a href="./prototype/">Try the dashboard</a></p></div></section>
+</main>
+<footer><div class="w">A personal case study, not affiliated with Instagram or Meta. More case studies: <a href="https://leetcode-case-study.vercel.app/">LeetCode</a> and <a href="https://brave-case-study.vercel.app/">Brave</a>.</div></footer>
+</body></html>
